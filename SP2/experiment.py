@@ -25,7 +25,7 @@ else:
 
 DEFAULTS = dict(T=80000, beta=1.0, eta=0.01, seed=12, model_seed=None,
                 x0=0.0, a=-2.0, b=2.0, sub_idx=1, m=1, lr=1e-2,
-                max_epochs=10000, val_every=25,
+                max_epochs=10000, val_every=25, patience=20, min_delta=1e-4,
                 chunk_size=32000, device="auto")
 DEFAULT_RESULTS = Path(__file__).resolve().parent / "results"
 # This revision differs only in run naming, not in the experiment methodology.
@@ -33,6 +33,7 @@ PRE_NAMING_IMPLEMENTATION = "7639808ba824b79bb5d3414938783bf68342711efd8d5cb1a5d
 PRE_LR_NAMING_IMPLEMENTATION = "b3123377f29c028131a221b2ff49500a736620560a562efb68f825126e5e3208"
 PRE_TIMESTAMP_IMPLEMENTATION = "8407f1810c624c89bcd8a8e6e4707e4c78b5154a65ced4c58153bdff3e4ffcb6"
 PRE_TIMESTAMP_SUFFIX_IMPLEMENTATION = "e022892d4c11e696e4d623fe853fc2ba879baba45492752140bc781c7cb8552e"
+PRE_AUTO_PLOT_IMPLEMENTATION = "8fbdda5129f132e1c177895544f6633c9469508f7b406004d41db7c19c02a43e"
 
 
 def identifier(config):
@@ -86,6 +87,7 @@ def find_existing_run(runs_dir, config):
                 PRE_NAMING_IMPLEMENTATION, PRE_LR_NAMING_IMPLEMENTATION,
                 PRE_TIMESTAMP_IMPLEMENTATION,
                 PRE_TIMESTAMP_SUFFIX_IMPLEMENTATION,
+                PRE_AUTO_PLOT_IMPLEMENTATION,
                 config["implementation_sha256"]):
             continue
         comparable = {**old, "implementation_sha256": config["implementation_sha256"]}
@@ -114,6 +116,30 @@ def _save_npz(path, **arrays):
     with temporary.open("wb") as handle:
         np.savez_compressed(handle, **arrays)
     os.replace(temporary, path)
+
+
+def ensure_run_plots(run_dir):
+    """Create missing standard figures without invalidating completed training."""
+    run_dir = Path(run_dir)
+    kinds = ("dynamics", "loss", "predictions", "distribution", "gradient")
+    missing = [kind for kind in kinds
+               if not (run_dir / "figures" / f"{kind}.png").is_file()
+               or (run_dir / "figures" / f"{kind}.png").stat().st_size == 0]
+    if not missing:
+        return True
+    try:
+        if __package__:
+            from .plotting import plot_run
+        else:
+            from plotting import plot_run
+        plot_run(run_dir, kinds=missing)
+        return True
+    except Exception:
+        save_json(run_dir / "plot_failure.json", {"status": "plotting_failed",
+                  "traceback": traceback.format_exc()})
+        print(f"Plotting failed for {run_dir.name}; training results are saved. "
+              "See plot_failure.json; missing figures will be retried on resume.", flush=True)
+        return False
 
 
 def load_run(run_dir):
@@ -178,6 +204,7 @@ def run_experiment(config=None, results=DEFAULT_RESULTS, verbose=True):
         try:
             load_run(run_dir)
             print(f"SKIP completed {name}", flush=True)
+            ensure_run_plots(run_dir)
             return run_dir
         except Exception as error:
             print(f"Incomplete/unreadable artifacts: retrying {name}: {error}", flush=True)
@@ -222,7 +249,7 @@ def run_experiment(config=None, results=DEFAULT_RESULTS, verbose=True):
             torch.cuda.manual_seed_all(config["model_seed"])
         model = RNN(m=config["m"]).to(config["device"])
         train_args = {key: config[key] for key in (
-            "lr", "max_epochs", "val_every", "chunk_size")}
+            "lr", "max_epochs", "val_every", "patience", "min_delta", "chunk_size")}
         metrics, histories = train_model(model, data, **train_args, verbose=verbose)
         evaluation, predictions = evaluate_model(model, data, config["chunk_size"])
         metrics.update(evaluation)
@@ -244,6 +271,7 @@ def run_experiment(config=None, results=DEFAULT_RESULTS, verbose=True):
             raise
         print(f"DONE {name}: test MSE={metrics['test_mse']:.7g}, "
               f"epochs={metrics['epochs_executed']}, {metrics['stopping_reason']}", flush=True)
+        ensure_run_plots(run_dir)
         return run_dir
     except Exception:
         save_json(run_dir / "failure.json", {"status": "failed", "traceback": traceback.format_exc()})

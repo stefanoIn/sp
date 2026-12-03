@@ -9,7 +9,7 @@ in the notebook's Python environment. SciencePlots is not required.
 
 - `dynamics.py`: original repeated reflection, simulation and reflection diagnostics.
 - `model.py`: RNN and linear head; unbatched sequences shaped `(T, 1)`.
-- `training.py`: chronological pairs/splits, Adam, fixed-budget training and evaluation.
+- `training.py`: chronological pairs/splits, Adam, early stopping and evaluation.
 - `experiment.py`: single-run CLI, shared data cache and per-run artifacts.
 - `batch_run.py`: sequential grid, resume and failure recording.
 - `plotting.py`: selected individual and aggregate plots from saved artifacts.
@@ -50,18 +50,20 @@ the target is one *observed* step ahead, or `sub_idx` simulation steps ahead.
 If T is not divisible by sub_idx, the unsampled tail is excluded from learning.
 
 The original notebook has fixed-budget training and records training loss before
-the update but validation loss after it. This workflow trains for the full
-epoch budget and evaluates **both recorded losses after the same update**.
+the update but validation loss after it. This workflow uses early stopping
+and evaluates **both recorded losses after the same update**.
 Losses are saved at validation checkpoints, not every epoch. Global gradient
 norms are saved every epoch, after backward and before the update.
 
-Defaults: Adam learning rate 0.01, 10,000 epochs, validation every 25 epochs.
-There is no early stopping; `--max-epochs` sets the full training budget.
+Defaults: Adam learning rate 0.01, at most 10,000 epochs, validation every 25
+epochs, `--patience 20` validation checks and `--min-delta 0.0001` relative improvement.
+Twenty checks without meaningful improvement correspond to approximately 500 epochs.
 The final epoch is also evaluated when it is not a multiple of the interval.
-The absolute lowest validation MSE determines the saved checkpoint, which is
-restored after all epochs finish. Epoch numbers start at 1. `--patience` and
-`--min-delta` are no longer CLI options. Older early-stopped runs remain readable
-but do not count as completed runs of this new fixed-budget configuration.
+The absolute lowest validation MSE determines the saved checkpoint, restored
+when training ends. A separate reference resets patience only when
+`val < reference * (1-min_delta)`, allowing small improvements to accumulate.
+Epoch numbers start at 1. Older fixed-budget runs remain readable but do not
+count as completed runs of the new early-stopping configuration.
 
 The model processes chunks of at most 32,000 observations by default to avoid
 long-sequence cuDNN restrictions. Hidden states are **not detached** between
@@ -129,8 +131,12 @@ python plotting.py --aggregate --metric training_seconds
 python plotting.py --aggregate --metric epochs_executed
 ```
 
-Persistence appears only with `--persistence`. No plots are automatically created
-during training. `--output` changes the figure directory; `--points` controls the
+Each completed run automatically saves five PNG figures in its `figures/` folder:
+dynamics, loss, predictions, distribution and gradient. Resuming a completed run
+generates any missing figures without retraining. A plotting failure is recorded
+in `plot_failure.json` and does not invalidate saved training results.
+Persistence appears only with `--persistence` when plotting manually.
+`--output` changes the figure directory; `--points` controls the
 displayed trajectory length. The dynamics plot compares empirical states with
 the **continuous-time** Gibbs density, not an exact discrete invariant density.
 The prediction histogram is a distribution of conditional-mean estimates, not

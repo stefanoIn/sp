@@ -36,13 +36,14 @@ def _sync(model):
 
 
 def train_model(model, data, lr=1e-2, max_epochs=10000, val_every=25,
-                chunk_size=32000, verbose=True):
-    """Train for the full epoch budget, then restore the best validation checkpoint.
+                patience=20, min_delta=1e-4, chunk_size=32000, verbose=True):
+    """Stop on a validation plateau, then restore the absolute best checkpoint.
 
     Loss histories are measured after the update at validation checkpoints.
     Global gradient norms are measured before the update at every epoch.
+    Patience counts validation checks; min_delta is a relative improvement.
     """
-    if lr <= 0 or min(max_epochs, val_every) < 1:
+    if lr <= 0 or min(max_epochs, val_every, patience) < 1 or not 0 <= min_delta < 1:
         raise ValueError("Invalid training parameters.")
     optimizer = torch.optim.Adam(model.parameters(), lr=lr)
     X_train, Y_train = data["train"]
@@ -50,6 +51,8 @@ def train_model(model, data, lr=1e-2, max_epochs=10000, val_every=25,
     history = {key: [] for key in ("loss_epochs", "train_mse", "val_mse",
                                    "gradient_epochs", "gradient_norm")}
     best_loss = float("inf")
+    improvement_reference = float("inf")
+    stale_checks = 0
     best_state, best_epoch = None, None
     reason = "max_epochs"
     _sync(model)
@@ -88,9 +91,17 @@ def train_model(model, data, lr=1e-2, max_epochs=10000, val_every=25,
         if val_loss < best_loss:
             best_loss, best_epoch = val_loss, epoch
             best_state = deepcopy(model.state_dict())
+        if val_loss < improvement_reference * (1 - min_delta):
+            improvement_reference = val_loss
+            stale_checks = 0
+        else:
+            stale_checks += 1
         if verbose:
             print(f"epoch {epoch}/{max_epochs}: train={train_loss:.7g}, "
-                  f"val={val_loss:.7g}", flush=True)
+                  f"val={val_loss:.7g}, patience={stale_checks}/{patience}", flush=True)
+        if stale_checks >= patience:
+            reason = "early_stopping"
+            break
 
     model.load_state_dict(best_state)
     _sync(model)
