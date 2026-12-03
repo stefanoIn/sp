@@ -135,6 +135,9 @@ Each completed run automatically saves five PNG figures in its `figures/` folder
 dynamics, loss, predictions, distribution and gradient. Resuming a completed run
 generates any missing figures without retraining. A plotting failure is recorded
 in `plot_failure.json` and does not invalidate saved training results.
+Loss plots include a dashed line at `2*eta/beta`, labelled as injected noise
+variance. This equals the irreducible expected one-step MSE for the unreflected
+system, but is only a reference for reflected or subsampled observations.
 Persistence appears only with `--persistence` when plotting manually.
 `--output` changes the figure directory; `--points` controls the
 displayed trajectory length. The dynamics plot compares empirical states with

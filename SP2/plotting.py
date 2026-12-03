@@ -57,6 +57,11 @@ def plot_run(run_dir, kinds=("loss", "predictions"), output=None,
             fig, ax = plt.subplots(figsize=(9, 4))
             for split in ("train", "val"):
                 ax.plot(arrays["loss_epochs"], arrays[f"{split}_mse"], label=split)
+            noise_variance = 2 * config["eta"] / config["beta"]
+            ax.axhline(noise_variance, color="black", ls="--", alpha=0.7,
+                       label=f"Injected noise variance = {noise_variance:.4g} (reference)")
+            # Exact irreducible expected MSE only without reflection and for
+            # a single simulation step, not generally for this reflected chain.
             if persistence:
                 ax.axhline(metrics["persistence_val_mse"], ls="--", label="Validation persistence")
             ax.axvline(metrics["best_epoch"], color="gray", ls=":", label="Best checkpoint")
