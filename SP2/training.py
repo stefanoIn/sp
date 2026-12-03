@@ -36,7 +36,7 @@ def _sync(model):
 
 
 def train_model(model, data, lr=1e-2, max_epochs=10000, val_every=25,
-                patience=20, min_delta=1e-4, chunk_size=32000, verbose=True):
+                patience=100, min_delta=1e-4, chunk_size=32000, verbose=True):
     """Stop on a validation plateau, then restore the absolute best checkpoint.
 
     Loss histories are measured after the update at validation checkpoints.

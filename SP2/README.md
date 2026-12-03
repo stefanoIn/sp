@@ -56,8 +56,8 @@ Losses are saved at validation checkpoints, not every epoch. Global gradient
 norms are saved every epoch, after backward and before the update.
 
 Defaults: Adam learning rate 0.01, at most 10,000 epochs, validation every 25
-epochs, `--patience 20` validation checks and `--min-delta 0.0001` relative improvement.
-Twenty checks without meaningful improvement correspond to approximately 500 epochs.
+epochs, `--patience 100` validation checks and `--min-delta 0.0001` relative improvement.
+One hundred checks without meaningful improvement correspond to approximately 2,500 epochs.
 The final epoch is also evaluated when it is not a multiple of the interval.
 The absolute lowest validation MSE determines the saved checkpoint, restored
 when training ends. A separate reference resets patience only when

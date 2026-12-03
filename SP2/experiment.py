@@ -25,7 +25,7 @@ else:
 
 DEFAULTS = dict(T=80000, beta=1.0, eta=0.01, seed=12, model_seed=None,
                 x0=0.0, a=-2.0, b=2.0, sub_idx=1, m=1, lr=1e-2,
-                max_epochs=10000, val_every=25, patience=20, min_delta=1e-4,
+                max_epochs=10000, val_every=25, patience=100, min_delta=1e-4,
                 chunk_size=32000, device="auto")
 DEFAULT_RESULTS = Path(__file__).resolve().parent / "results"
 # This revision differs only in run naming, not in the experiment methodology.
