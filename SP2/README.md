@@ -13,6 +13,7 @@ in the notebook's Python environment. SciencePlots is not required.
 - `experiment.py`: single-run CLI, shared data cache and per-run artifacts.
 - `batch_run.py`: sequential grid, resume and failure recording.
 - `plotting.py`: individual-run plots from saved artifacts.
+- `aggregate_results.py`: tables of mean MSE and sample SD across seeds.
 
 ## Run from the terminal
 
@@ -141,3 +142,22 @@ displayed trajectory length. The dynamics plot compares empirical states with
 the **continuous-time** Gibbs density, not an exact discrete invariant density.
 The prediction histogram is a distribution of conditional-mean estimates, not
 the stationary distribution of a new simulated process.
+
+## Aggregate results as a table
+
+```powershell
+python aggregate_results.py --results results_final
+```
+
+This writes `results_summary.html` (readable table), `results_summary.csv`
+(numeric summary for Excel), `results_by_run.csv` (individual runs), and
+`results_summary_settings.json` (full configuration per group) in the selected
+results directory. No plots or training are performed. Rerun to refresh the table.
+
+Rows summarize T, beta, m and learning rate over seed repetitions, with train,
+validation and test MSE, persistence test MSE, sample SD, repetition counts,
+epochs and stopping details. All MSE values come from the best validation
+checkpoint. Different patience values are pooled explicitly to include corrected
+runs; the table lists them. Other configuration differences remain separate.
+Duplicate seed pairs in a group raise an error instead of averaging two attempts.
+For a single repetition, SD is left blank rather than reported as zero.

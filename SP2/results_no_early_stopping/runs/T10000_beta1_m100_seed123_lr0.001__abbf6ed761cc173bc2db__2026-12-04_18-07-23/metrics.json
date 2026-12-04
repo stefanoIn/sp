@@ -1,0 +1,56 @@
+{
+  "best_val_mse": 0.01896831952035427,
+  "best_epoch": 1600,
+  "epochs_executed": 30000,
+  "stopping_reason": "max_epochs",
+  "training_seconds": 376.1372773999992,
+  "train_mse": 0.019819382578134537,
+  "persistence_train_mse": 0.0200611874461174,
+  "val_mse": 0.01896831952035427,
+  "persistence_val_mse": 0.019117677584290504,
+  "test_mse": 0.019389333203434944,
+  "persistence_test_mse": 0.019683891907334328,
+  "data_id": "3ed9ce44d0dfc40ec3c6",
+  "split_pair_boundaries": [
+    0,
+    8000,
+    9000,
+    10000
+  ],
+  "reflection_diagnostics": {
+    "full": {
+      "start_transition": 0,
+      "stop_transition_exclusive": 10000,
+      "n_transitions": 10000,
+      "injected_noise_variance": 0.02,
+      "expected_reflection_fraction": 0.0038815031820703303,
+      "actual_reflection_fraction": 0.0035
+    },
+    "train": {
+      "start_transition": 0,
+      "stop_transition_exclusive": 8000,
+      "n_transitions": 8000,
+      "injected_noise_variance": 0.02,
+      "expected_reflection_fraction": 0.0039858524337642275,
+      "actual_reflection_fraction": 0.004
+    },
+    "val": {
+      "start_transition": 8000,
+      "stop_transition_exclusive": 9000,
+      "n_transitions": 1000,
+      "injected_noise_variance": 0.02,
+      "expected_reflection_fraction": 0.0023343681842995004,
+      "actual_reflection_fraction": 0.001
+    },
+    "test": {
+      "start_transition": 9000,
+      "stop_transition_exclusive": 10000,
+      "n_transitions": 1000,
+      "injected_noise_variance": 0.02,
+      "expected_reflection_fraction": 0.004593844166289985,
+      "actual_reflection_fraction": 0.002
+    }
+  },
+  "parameter_count": 10401,
+  "device_name": "NVIDIA GeForce RTX 3070"
+}
