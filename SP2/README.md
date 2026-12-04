@@ -12,7 +12,7 @@ in the notebook's Python environment. SciencePlots is not required.
 - `training.py`: chronological pairs/splits, Adam, early stopping and evaluation.
 - `experiment.py`: single-run CLI, shared data cache and per-run artifacts.
 - `batch_run.py`: sequential grid, resume and failure recording.
-- `plotting.py`: selected individual and aggregate plots from saved artifacts.
+- `plotting.py`: individual-run plots from saved artifacts.
 
 ## Run from the terminal
 
@@ -126,9 +126,6 @@ Replace `<run-folder>` with the complete folder name printed by the experiment c
 python plotting.py --run results/runs/<run-folder> --kind loss predictions gradient
 python plotting.py --run results/runs/<run-folder> --kind dynamics distribution --format pdf
 python plotting.py --run results/runs/<run-folder> --kind predictions --persistence
-python plotting.py --aggregate
-python plotting.py --aggregate --metric training_seconds
-python plotting.py --aggregate --metric epochs_executed
 ```
 
 Each completed run automatically saves five PNG figures in its `figures/` folder:
@@ -144,11 +141,3 @@ displayed trajectory length. The dynamics plot compares empirical states with
 the **continuous-time** Gibbs density, not an exact discrete invariant density.
 The prediction histogram is a distribution of conditional-mean estimates, not
 the stationary distribution of a new simulated process.
-
-Aggregate plots show mean test MSE versus m, curves for T, and separate figures
-for beta and other differing settings. They do not pool differing training
-budgets or software versions. Error bars use sample standard deviation over
-seed pairs. A single repetition has no estimable SD (drawn as zero); CSV files
-include the number of repetitions. JSON sidecars record settings, seeds and
-stopping reasons. Check that the intended seed grid has completed before drawing
-conclusions. Reaching the maximum epoch budget does not establish convergence.

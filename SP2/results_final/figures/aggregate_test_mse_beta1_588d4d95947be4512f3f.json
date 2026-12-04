@@ -1,0 +1,296 @@
+{
+  "settings": {
+    "beta": 1.0,
+    "eta": 0.01,
+    "x0": 0.0,
+    "a": -2.0,
+    "b": 2.0,
+    "sub_idx": 1,
+    "lr": 0.001,
+    "max_epochs": 30000,
+    "val_every": 25,
+    "min_delta": 0.0001,
+    "chunk_size": 32000,
+    "device": "cuda",
+    "format_version": 1,
+    "implementation_sha256": "f68a3c3fdc992190f7915deceacec8f442ae4bbd5e185f58161a97a4e3f1cd87",
+    "torch_version": "2.8.0+cu128",
+    "numpy_version": "1.26.4",
+    "python_version": "3.9.13"
+  },
+  "metric": "test_mse",
+  "patience_pooled": true,
+  "sd_note": "Sample SD (ddof=1); zero drawn for n=1, uncertainty not estimable.",
+  "runs": [
+    {
+      "seed": 123,
+      "model_seed": 123,
+      "T": 100000,
+      "m": 100,
+      "patience": 100,
+      "run_id": "475b018c69eafaf5bb88",
+      "epochs_executed": 7925,
+      "stopping_reason": "early_stopping"
+    },
+    {
+      "seed": 12,
+      "model_seed": 12,
+      "T": 100000,
+      "m": 100,
+      "patience": 100,
+      "run_id": "891ae6ff8056848dac6c",
+      "epochs_executed": 10150,
+      "stopping_reason": "early_stopping"
+    },
+    {
+      "seed": 42,
+      "model_seed": 42,
+      "T": 100000,
+      "m": 100,
+      "patience": 100,
+      "run_id": "49f0eacfcfb46d641360",
+      "epochs_executed": 6775,
+      "stopping_reason": "early_stopping"
+    },
+    {
+      "seed": 123,
+      "model_seed": 123,
+      "T": 100000,
+      "m": 10,
+      "patience": 100,
+      "run_id": "be5515063b713ce27fc5",
+      "epochs_executed": 6950,
+      "stopping_reason": "early_stopping"
+    },
+    {
+      "seed": 12,
+      "model_seed": 12,
+      "T": 100000,
+      "m": 10,
+      "patience": 100,
+      "run_id": "7d0acc233851f0789229",
+      "epochs_executed": 21225,
+      "stopping_reason": "early_stopping"
+    },
+    {
+      "seed": 42,
+      "model_seed": 42,
+      "T": 100000,
+      "m": 10,
+      "patience": 100,
+      "run_id": "10ea8168c94ff28f4430",
+      "epochs_executed": 13500,
+      "stopping_reason": "early_stopping"
+    },
+    {
+      "seed": 123,
+      "model_seed": 123,
+      "T": 100000,
+      "m": 1,
+      "patience": 100,
+      "run_id": "5656c6c6fdd25d0b00df",
+      "epochs_executed": 19425,
+      "stopping_reason": "early_stopping"
+    },
+    {
+      "seed": 12,
+      "model_seed": 12,
+      "T": 100000,
+      "m": 1,
+      "patience": 100,
+      "run_id": "1d9050278560f3b3c737",
+      "epochs_executed": 21225,
+      "stopping_reason": "early_stopping"
+    },
+    {
+      "seed": 42,
+      "model_seed": 42,
+      "T": 100000,
+      "m": 1,
+      "patience": 100,
+      "run_id": "7b7f3d263d444fcd6405",
+      "epochs_executed": 25150,
+      "stopping_reason": "early_stopping"
+    },
+    {
+      "seed": 123,
+      "model_seed": 123,
+      "T": 10000,
+      "m": 100,
+      "patience": 100,
+      "run_id": "c157c2a13a9ebe734256",
+      "epochs_executed": 3950,
+      "stopping_reason": "early_stopping"
+    },
+    {
+      "seed": 12,
+      "model_seed": 12,
+      "T": 10000,
+      "m": 100,
+      "patience": 100,
+      "run_id": "631336c0c961c48ce469",
+      "epochs_executed": 3200,
+      "stopping_reason": "early_stopping"
+    },
+    {
+      "seed": 42,
+      "model_seed": 42,
+      "T": 10000,
+      "m": 100,
+      "patience": 100,
+      "run_id": "7a9b9aa4fe4cab3a3a87",
+      "epochs_executed": 3500,
+      "stopping_reason": "early_stopping"
+    },
+    {
+      "seed": 123,
+      "model_seed": 123,
+      "T": 10000,
+      "m": 10,
+      "patience": 100,
+      "run_id": "482d420820172f377030",
+      "epochs_executed": 6150,
+      "stopping_reason": "early_stopping"
+    },
+    {
+      "seed": 12,
+      "model_seed": 12,
+      "T": 10000,
+      "m": 10,
+      "patience": 100,
+      "run_id": "0936b2dc7b773f0abd6b",
+      "epochs_executed": 4850,
+      "stopping_reason": "early_stopping"
+    },
+    {
+      "seed": 42,
+      "model_seed": 42,
+      "T": 10000,
+      "m": 10,
+      "patience": 100,
+      "run_id": "1149f84b598f86c51b25",
+      "epochs_executed": 7825,
+      "stopping_reason": "early_stopping"
+    },
+    {
+      "seed": 123,
+      "model_seed": 123,
+      "T": 10000,
+      "m": 1,
+      "patience": 100,
+      "run_id": "c1d71d0d79b02c06738f",
+      "epochs_executed": 19375,
+      "stopping_reason": "early_stopping"
+    },
+    {
+      "seed": 12,
+      "model_seed": 12,
+      "T": 10000,
+      "m": 1,
+      "patience": 100,
+      "run_id": "e5de44f2bbbaf9870f3e",
+      "epochs_executed": 25100,
+      "stopping_reason": "early_stopping"
+    },
+    {
+      "seed": 42,
+      "model_seed": 42,
+      "T": 10000,
+      "m": 1,
+      "patience": 100,
+      "run_id": "79a091fbc99d8443717b",
+      "epochs_executed": 22925,
+      "stopping_reason": "early_stopping"
+    },
+    {
+      "seed": 123,
+      "model_seed": 123,
+      "T": 1000,
+      "m": 100,
+      "patience": 100,
+      "run_id": "ecda4c5c529b0f5bc247",
+      "epochs_executed": 3450,
+      "stopping_reason": "early_stopping"
+    },
+    {
+      "seed": 12,
+      "model_seed": 12,
+      "T": 1000,
+      "m": 100,
+      "patience": 100,
+      "run_id": "6b978fe46125699f67fc",
+      "epochs_executed": 4200,
+      "stopping_reason": "early_stopping"
+    },
+    {
+      "seed": 42,
+      "model_seed": 42,
+      "T": 1000,
+      "m": 100,
+      "patience": 100,
+      "run_id": "67fbb787b6c7683a4307",
+      "epochs_executed": 4225,
+      "stopping_reason": "early_stopping"
+    },
+    {
+      "seed": 123,
+      "model_seed": 123,
+      "T": 1000,
+      "m": 10,
+      "patience": 100,
+      "run_id": "59450c81b4c59d2aeb01",
+      "epochs_executed": 6350,
+      "stopping_reason": "early_stopping"
+    },
+    {
+      "seed": 12,
+      "model_seed": 12,
+      "T": 1000,
+      "m": 10,
+      "patience": 100,
+      "run_id": "eec22aed17ea97c562ac",
+      "epochs_executed": 6525,
+      "stopping_reason": "early_stopping"
+    },
+    {
+      "seed": 42,
+      "model_seed": 42,
+      "T": 1000,
+      "m": 10,
+      "patience": 100,
+      "run_id": "94cdc6df9ba205e4ba4b",
+      "epochs_executed": 5200,
+      "stopping_reason": "early_stopping"
+    },
+    {
+      "seed": 123,
+      "model_seed": 123,
+      "T": 1000,
+      "m": 1,
+      "patience": 100,
+      "run_id": "3c1e19257e7154835e0a",
+      "epochs_executed": 15375,
+      "stopping_reason": "early_stopping"
+    },
+    {
+      "seed": 12,
+      "model_seed": 12,
+      "T": 1000,
+      "m": 1,
+      "patience": 100,
+      "run_id": "2210c04c8b3293d08c36",
+      "epochs_executed": 7375,
+      "stopping_reason": "early_stopping"
+    },
+    {
+      "seed": 42,
+      "model_seed": 42,
+      "T": 1000,
+      "m": 1,
+      "patience": 30001,
+      "run_id": "8b4981e1202ac96dec7d",
+      "epochs_executed": 30000,
+      "stopping_reason": "max_epochs"
+    }
+  ]
+}
