@@ -12,7 +12,7 @@
   "lr": 0.001,
   "max_epochs": 30000,
   "val_every": 25,
-  "patience": 100,
+  "patience": 30001,
   "min_delta": 0.0001,
   "chunk_size": 32000,
   "device": "cuda",
