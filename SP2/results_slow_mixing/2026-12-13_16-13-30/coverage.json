@@ -1,0 +1,65 @@
+[
+  {
+    "seed": 12,
+    "split": "train",
+    "positive_fraction": 0.0,
+    "well_changes": 0,
+    "mean": -0.9699952927800771
+  },
+  {
+    "seed": 12,
+    "split": "val",
+    "positive_fraction": 0.0,
+    "well_changes": 0,
+    "mean": -0.9125190634995543
+  },
+  {
+    "seed": 12,
+    "split": "test",
+    "positive_fraction": 0.0,
+    "well_changes": 0,
+    "mean": -0.9297547890052782
+  },
+  {
+    "seed": 42,
+    "split": "train",
+    "positive_fraction": 0.0,
+    "well_changes": 0,
+    "mean": -0.9876476693499637
+  },
+  {
+    "seed": 42,
+    "split": "val",
+    "positive_fraction": 0.0,
+    "well_changes": 0,
+    "mean": -0.9547560844936418
+  },
+  {
+    "seed": 42,
+    "split": "test",
+    "positive_fraction": 0.0,
+    "well_changes": 0,
+    "mean": -1.0333971657609171
+  },
+  {
+    "seed": 123,
+    "split": "train",
+    "positive_fraction": 0.0,
+    "well_changes": 0,
+    "mean": -0.9748067821537705
+  },
+  {
+    "seed": 123,
+    "split": "val",
+    "positive_fraction": 0.0,
+    "well_changes": 0,
+    "mean": -1.0060852054215559
+  },
+  {
+    "seed": 123,
+    "split": "test",
+    "positive_fraction": 0.0,
+    "well_changes": 0,
+    "mean": -0.9075580771194562
+  }
+]

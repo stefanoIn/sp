@@ -1,0 +1,15 @@
+{
+  "beta": 40,
+  "eta": 0.01,
+  "sub_idx": 1,
+  "barrier": 0.25,
+  "tau_switch": 97861.00906767562,
+  "tau_relax": 48930.50453383781,
+  "epsilon_mix": 0.05,
+  "well_mixing_time": 112666.65033229253,
+  "train_duration": 80.0,
+  "full_duration": 100.0,
+  "train_to_switch_ratio": 0.0008174859503510344,
+  "approximate_no_switch_probability": 0.999182848100255,
+  "method": "Continuous-time Eyring-Kramers and symmetric two-state approximation"
+}

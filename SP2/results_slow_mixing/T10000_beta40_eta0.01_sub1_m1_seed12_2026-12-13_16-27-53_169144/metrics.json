@@ -1,0 +1,36 @@
+{
+  "T": 10000,
+  "beta": 40,
+  "eta": 0.01,
+  "sub_idx": 1,
+  "x0": -1.0,
+  "seed": 12,
+  "m": 1,
+  "epochs": 10000,
+  "lr": 0.001,
+  "best_epoch": 8686,
+  "best_val_mse": 0.0005461425753310323,
+  "test_mse": 0.0004914141027256846,
+  "persistence_test_mse": 0.0004979004734195769,
+  "warmup": 500,
+  "T_independent": 5000,
+  "tau_switch": 97861.00906767562,
+  "tau_relax": 48930.50453383781,
+  "well_mixing_time": 112666.65033229253,
+  "mixing_tolerance": 0.05,
+  "training_duration": 80.0,
+  "independent": {
+    "left": {
+      "rnn_mse": 0.0004901311476714909,
+      "persistence_mse": 0.0004934269818477333,
+      "positive_fraction": 0.0,
+      "well_changes": 0
+    },
+    "right": {
+      "rnn_mse": 0.6397991180419922,
+      "persistence_mse": 0.0005010810564272106,
+      "positive_fraction": 1.0,
+      "well_changes": 0
+    }
+  }
+}
